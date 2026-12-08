@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Footer from "@/app/components/Footer";
+import Navbar from "@/app/components/Navbar";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Muhammad Fachri | Portofolio",
+  title: {
+    default: "Muhammad Fachri | Portofolio",
+    template: "%s | Muhammad Fachri",
+  },
   description: "Portofolio Muhammad Fachri, siswa SMK calon junior web Developer di Kelas Industri UBIG.",
 };
 
@@ -22,7 +28,11 @@ export default function RootLayout({ children }) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-latar text-gray-800">{children}</body>
+      <body className="min-h-full flex flex-col bg-latar text-gray-800">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
