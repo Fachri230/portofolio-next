@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import TombolTema from "@/app/components/TombolTema";
 
 const menu = [
     { href: "/", label: "Beranda" },
@@ -14,14 +15,18 @@ export default function Navbar() {
     const pathname = usePathname();
     return (
         <header className="bg-utama text-white">
-            <nav className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-center">
+            <nav className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between">
                 <Link href="/" className="text-xl font-bold">
                     Muhammad Fachri
                 </Link>
                 <ul className="flex flex-wrap gap-x-5 gap-y-2">
                     {menu.map((item) => {
-                        let kelas = "text-gray-200 hover:text-white";
-                        if (pathname === item.href) {
+                        let kelas = "text-gray-200 hover:text-white hover:transition-colors duration-250";
+                        let aktif = pathname.startsWith(item.href);
+                        if (item.href === "/") {
+                            aktif = pathname === "/";
+                        }
+                        if (aktif) {
                             kelas = "font-bold text-white underline underline-offset-8";
                         }
                         return (
@@ -33,6 +38,7 @@ export default function Navbar() {
                         );
                     })}
                 </ul>
+                <TombolTema />
             </nav>
         </header>
     );
