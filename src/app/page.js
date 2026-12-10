@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-10 p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+      <section className="mt-10 p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:transition-colors duration-500 shadow-sm">
         <h2 className="mb-4 text-2xl font-bold text-utama dark:text-sky-200 dark:text-sky-200">Keahlian</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {skills.map((skill) => (

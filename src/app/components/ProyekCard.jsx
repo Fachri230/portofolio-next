@@ -5,7 +5,7 @@ export default function ProyekCard({ proyek }) {
     return (
         <Link
             href={`/proyek/${proyek.slug}`}
-            className="block overflow-hidden rounded-xl border border-gray-200 hover:border-aksen border-2 hover:transition-colors duration-300 hover dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm hover:shadow-md">
+            className="block overflow-hidden rounded-xl border border-gray-200 hover:border-aksen border-2 hover:transition-colors duration-300 hover dark:border-gray-700 bg-white dark:bg-gray-800 dark:transition-colors duration-500 shadow-sm hover:shadow-md">
             <Image
                 src={proyek.gambar}
                 alt={`Tangkapan layar ${proyek.judul}`}
