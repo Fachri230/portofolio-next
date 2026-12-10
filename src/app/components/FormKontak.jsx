@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const kelasInput = "mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 p-2";
+const kelasInput = "mt-1 w-full rounded-lg border border-input bg-card p-2";
 
 export default function FormKontak() {
     const [nama, setNama] = useState("");
@@ -50,7 +50,7 @@ export default function FormKontak() {
                     placeholder="Contoh: Budi Santoso"
                     className={kelasInput}
                 />
-                {error.nama && <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.nama}</p>}
+                {error.nama && <p className="mt-1 text-sm text-aksen">{error.nama}</p>}
             </div>
 
             <div>
@@ -66,7 +66,7 @@ export default function FormKontak() {
                     placeholder="nama@gmail.com"
                     className={kelasInput}
                 />
-                {error.email && <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.email}</p>}
+                {error.email && <p className="mt-1 text-sm text-aksen">{error.email}</p>}
             </div>
 
             <div>
@@ -100,7 +100,7 @@ export default function FormKontak() {
                     <option value="kerja-sama">Kerja sama proyek</option>
                     <option value="lainnya">Lainnya</option>
                 </select>
-                {error.keperluan && <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.keperluan}</p>}
+                {error.keperluan && <p className="mt-1 text-sm text-aksen">{error.keperluan}</p>}
             </div>
 
             <div>
@@ -116,7 +116,7 @@ export default function FormKontak() {
                     placeholder="Tulis pesanmu di sini"
                     className={kelasInput}
                 />
-                {error.pesan && <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.pesan}</p>}
+                {error.pesan && <p className="mt-1 text-sm text-aksen">{error.pesan}</p>}
             </div>
 
             <button type="submit" className="rounded-lg bg-aksen px-4 py-2 text-white hover:cursor-pointer">
@@ -124,9 +124,9 @@ export default function FormKontak() {
             </button>
         </form>
 
-        <aside className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 p-4 md:col-span-1">
+        <aside className="rounded-lg border border-input bg-card p-4 md:col-span-1">
             <h2 className="text-lg font-semibold">Hubungi Saya</h2>
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-1 text-sm text-muted-foreground">
                 Atau hubungi saya langsung lewat:
             </p>
             <ul className="mt-3 space-y-2">

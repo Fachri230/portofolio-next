@@ -3,7 +3,8 @@ import Hero from "@/app/components/Hero";
 import ProyekCard from "@/app/components/ProyekCard";
 import Desc from "@/app/components/Description";
 import SkillCard from "@/app/components/SkillCard";
-import { proyek } from "@/app/data/proyek";
+import { buttonVariants } from "@/components/ui/button";
+import { supabase } from "@/lib/supabase";
 
 const hobi = [
   { nama: "Membaca Komik" },
@@ -15,8 +16,6 @@ const tentang = [
   { judul: "Tentang Saya", item: "Saya tinggal di Malang dan senang mempelajari hal baru pada dunia teknologi. Saya ingin membuat website yang berguna bagi khalayak umum dan juga bagi sekolah." },
 ];
 
-const proyekTerbaru = proyek.slice(-3);
-
 const skills = [
   { nama: "HTML", level: "Menengah" },
   { nama: "CSS", level: "Menengah" },
@@ -25,7 +24,14 @@ const skills = [
   { nama: "JavaScript", level: "Menengah" },
 ];
 
-export default function Home() {
+export default async function Home() {
+
+  const { data: proyekTerbaru } = await supabase
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(3);
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
       <Hero
@@ -43,8 +49,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-10 p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:transition-colors duration-500 shadow-sm">
-        <h2 className="mb-4 text-2xl font-bold text-utama dark:text-sky-200 dark:text-sky-200">Keahlian</h2>
+      <section className="mt-10 p-5 rounded-xl border border-border bg-card dark:transition-colors duration-500 shadow-sm">
+        <h2 className="mb-4 text-2xl font-bold text-primary dark:text-sky-200">Keahlian</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {skills.map((skill) => (
             <SkillCard key={skill.nama} nama={skill.nama}
@@ -54,7 +60,7 @@ export default function Home() {
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-bold text-utama dark:text-sky-200 dark:text-sky-200">Proyek
+        <h2 className="mb-4 text-2xl font-bold text-primary dark:text-sky-200">Proyek
           Terbaru</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {proyekTerbaru.map((item) => (
@@ -62,8 +68,7 @@ export default function Home() {
           ))}
         </div>
 
-        <Link href="/proyek" className="mt-6 inline-block rounded-lg bg-aksen px-5 py-2 font-semibold text-white hover:bg-white hover:text-aksen hover:transition-colors duration-350">
-
+        <Link href="/proyek" className={buttonVariants({ size: "lg", className: "mt-6" })}>
           Lihat semua proyek
         </Link>
       </section>
