@@ -1,4 +1,6 @@
 import FormKontak from "@/app/components/FormKontak";
+import Social from "@/app/components/Social";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
     title: "Kontak",
@@ -13,11 +15,19 @@ export default function Kontak() {
             <p className="mt-3 text-lg text-muted-foreground">Halaman ini akan
                 berisi form kontak.</p>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-                <section className="rounded-xl border border-border bg-card p-6 shadow-sm md:col-span-2">
-                    <FormKontak />
-                </section>
+            <div className="mt-8 grid gap-6 md:grid-cols-5 dark:transition-colors duration-0">
+                <Card className="md:col-span-3">
+                    <CardContent>
+                        <FormKontak />
+                    </CardContent>
+                </Card>
+
+                <Card className="md:col-span-2">
+                    <CardContent>
+                        <Social />
+                    </CardContent>
+                </Card>
             </div>
-        </main>
+        </main >
     );
 }

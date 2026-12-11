@@ -35,7 +35,7 @@ export default function FormKontak() {
     }
 
     return (
-     <div className="grid gap-8 md:grid-cols-3">
+     <div className="grid md:grid-cols-0">
         <form onSubmit={kirim} noValidate className="space-y-4 md:col-span-2">
             <div>
                 <label htmlFor="nama" className="block font-semibold">
@@ -123,50 +123,6 @@ export default function FormKontak() {
                 Kirim Pesan
             </button>
         </form>
-
-        <aside className="rounded-lg border border-input bg-card p-4 md:col-span-1">
-            <h2 className="text-lg font-semibold">Hubungi Saya</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-                Atau hubungi saya langsung lewat:
-            </p>
-            <ul className="mt-3 space-y-2">
-                <li>
-                    <a href="mailto:nama@gmail.com" className="underline">
-                        nama@gmail.com
-                    </a>
-                </li>
-                <li>
-                    <a
-                        href="https://instagram.com/usernamekamu"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                    >
-                        Instagram
-                    </a>
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/usernamekamu"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                    >
-                        GitHub
-                    </a>
-                </li>
-                <li>
-                    <a
-                        href="https://linkedin.com/in/usernamekamu"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                    >
-                        LinkedIn
-                    </a>
-                </li>
-            </ul>
-        </aside>
     </div>
     );
 }
